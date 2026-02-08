@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>Dashboard</h2>
+      <ul>
+        <li><a href="#" onclick="showSection('profile')">Profile</a></li>
+        <li><a href="#" onclick="showSection('attendance')">Attendance</a></li>
+        <li><a href="#" onclick="showSection('exam')">Exam</a></li>
+        <li><a href="#" onclick="showSection('fees')">Fees</a></li>
+        <li><a href="#" onclick="showSection('timetable')">Time Table</a></li>
+        <li><a href="#" onclick="showSection('feedback')">Feedback</a></li>
+        <li><a href="#" onclick="showSection('notices')">Notices</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <header><h2>Student Dashboard</h2></header>
+
+      <!-- Profile -->
+      <section id="profile" class="section">
+        <h3>Upload Profile Image</h3>
+        <input type="file" id="profileImage" accept="image/*">
+        <div id="profileDisplay"></div>
+      </section>
+
+      <!-- Attendance -->
+      <section id="attendance" class="section" style="display:none;">
+        <h3>Attendance</h3>
+        <p>Your attendance percentage: <strong>85%</strong></p>
+      </section>
+
+      <!-- Exam -->
+      <section id="exam" class="section" style="display:none;">
+        <h3>Exam Schedule</h3>
+        <p>Next Exam Date: <strong>15 March 2026</strong></p>
+        <p>Subject: <strong>Computer Science</strong></p>
+      </section>
+
+      <!-- Fees -->
+      <section id="fees" class="section" style="display:none;">
+        <h3>Fees Status</h3>
+        <p id="feesStatus">Pending</p>
+        <button onclick="payFees()">Pay Fees</button>
+        <div id="receipt"></div>
+      </section>
+
+      <!-- Time Table -->
+      <section id="timetable" class="section" style="display:none;">
+        <h3>Class Time Table</h3>
+        <table>
+          <tr><th>Day</th><th>Time</th><th>Subject</th></tr>
+          <tr><td>Monday</td><td>9:00 - 10:00</td><td>Math</td></tr>
+          <tr><td>Tuesday</td><td>10:00 - 11:00</td><td>Physics</td></tr>
+          <tr><td>Wednesday</td><td>11:00 - 12:00</td><td>Computer Science</td></tr>
+        </table>
+      </section>
+
+      <!-- Feedback -->
+      <section id="feedback" class="section" style="display:none;">
+        <h3>Feedback</h3>
+        <form id="feedbackForm">
+          <textarea id="feedbackText" placeholder="Enter your feedback..." required></textarea>
+          <button type="submit">Submit Feedback</button>
+        </form>
+        <div id="feedbackList"></div>
+      </section>
+
+      <!-- Notices -->
+      <section id="notices" class="section" style="display:none;">
+        <h3>Notices</h3>
+        <ul id="studentNoticeList"></ul>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
